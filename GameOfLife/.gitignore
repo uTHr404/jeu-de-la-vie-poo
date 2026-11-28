@@ -1,0 +1,16 @@
+
+# Build files
+build/
+
+# Executable files
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Debug files
+*.pdb
+
+# IDE settings
+.vscode/

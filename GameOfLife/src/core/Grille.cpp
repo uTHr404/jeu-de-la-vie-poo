@@ -1,7 +1,7 @@
 
 #include "Grille.h"
-#include "Regle.h"
-#include "Morte.h"
+#include "Regle.hpp"
+#include "Morte.hpp"
 #include <utility>
 #include <vector>
 
@@ -84,5 +84,23 @@ bool Grille::genererSuivante(const Regle& regle)
         cellules[i].setEtat(tempEtat[i]);
     }
 
+    return true;
+}
+/*ajouuuut*/
+const Cellule& Grille::getCellule(int l, int c) const
+{
+    return cellules[l * colonnes + c];
+}
+
+bool Grille::operator==(const Grille& autre) const
+{
+    if (lignes != autre.lignes || colonnes != autre.colonnes)
+        return false;
+
+    for (int i = 0; i < lignes * colonnes; i++)
+    {
+        if (cellules[i].getEtat() != autre.cellules[i].getEtat())
+            return false;
+    }
     return true;
 }

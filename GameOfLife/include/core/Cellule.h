@@ -1,6 +1,5 @@
-#ifndef CELLULE_H
-#define CELLULE_H
-#include "Etat.h"
+#pragma once
+#include "Etat.hpp"
 
 class Cellule
 {
@@ -16,4 +15,3 @@ void setEtat(const Etat*);
 
 };
 
-#endif

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Users/acer/Documents/ISSI/projet/GameOfLife/src/main.cpp" "CMakeFiles/GameOfLife.dir/src/main.cpp.obj" "gcc" "CMakeFiles/GameOfLife.dir/src/main.cpp.obj.d"
+  "C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/main.cpp" "CMakeFiles/GameOfLife.dir/main.cpp.obj" "gcc" "CMakeFiles/GameOfLife.dir/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

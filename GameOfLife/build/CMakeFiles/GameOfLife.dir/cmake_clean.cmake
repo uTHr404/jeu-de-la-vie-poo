@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/GameOfLife.dir/src/main.cpp.obj"
-  "CMakeFiles/GameOfLife.dir/src/main.cpp.obj.d"
+  "CMakeFiles/GameOfLife.dir/main.cpp.obj"
+  "CMakeFiles/GameOfLife.dir/main.cpp.obj.d"
   "GameOfLife.exe"
   "GameOfLife.exe.manifest"
   "GameOfLife.pdb"

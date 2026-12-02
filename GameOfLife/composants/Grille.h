@@ -5,12 +5,8 @@
 #include "Topologie.h"
 #include <vector>
 #include <memory>
-#include <memory>
 
-class Regle;
-
-class Grille
-{
+class Grille {
 private:
     int lignes, colonnes;
     std::vector<Cellule> cellules;
@@ -18,16 +14,17 @@ private:
 
 public:
     Grille(int l, int c, std::unique_ptr<Topologie> t);
+
     Cellule& getCellule(int l, int c);
-    int compterVoisinesVivantes(int l, int c);
-    bool genererSuivante(const Regle& regle);
+    const Cellule& getCellule(int l, int c) const;
 
-    /* ajoutt*/
+    // const : elle ne modifie pas la grille
+    int compterVoisinesVivantes(int l, int c) const;
+
     bool operator==(const Grille& autre) const;
-const Cellule& getCellule(int l, int c) const;   // version const, nécessaire pour comparer
-int getLignes() const { return lignes; }
-int getColonnes() const { return colonnes; }
 
+    int getLignes() const { return lignes; }
+    int getColonnes() const { return colonnes; }
 };
 
 #endif

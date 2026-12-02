@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/acer/Documents/ISSI/projet/GameOfLife
+# Install script for directory: C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,13 +34,13 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "C:/Program Files/CodeBlocks/MinGW/bin/objdump.exe")
+  set(CMAKE_OBJDUMP "C:/Users/ADMIN/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/objdump.exe")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/acer/Documents/ISSI/projet/GameOfLife/build/install_local_manifest.txt"
+  file(WRITE "C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -56,6 +56,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/acer/Documents/ISSI/projet/GameOfLife/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

@@ -1,3 +1,5 @@
-C:/Users/acer/Documents/ISSI/projet/GameOfLife/build/CMakeFiles/GameOfLife.dir
-C:/Users/acer/Documents/ISSI/projet/GameOfLife/build/CMakeFiles/edit_cache.dir
-C:/Users/acer/Documents/ISSI/projet/GameOfLife/build/CMakeFiles/rebuild_cache.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/composants.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/services.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/GameOfLife.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/edit_cache.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/rebuild_cache.dir

@@ -1,1 +1,1 @@
--IC:/Users/acer/Documents/ISSI/projet/GameOfLife/include -isystem "C:/PROGRA~1/CODEBL~1/SFML-3~1.0-M/SFML-3~1.0/include"
+-I"C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/services" -I"C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants" -isystem "C:/Users/ADMIN/Desktop/SFML-3.1.0/include"

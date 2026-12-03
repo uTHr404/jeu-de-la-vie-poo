@@ -154,6 +154,19 @@ GameOfLife/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\GameOfLife.dir\build.make CMakeFiles/GameOfLife.dir/build
 .PHONY : GameOfLife/fast
 
+#=============================================================================
+# Target rules for targets named test_unitaire
+
+# Build rule for target.
+test_unitaire: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test_unitaire
+.PHONY : test_unitaire
+
+# fast build rule for target.
+test_unitaire/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/build
+.PHONY : test_unitaire/fast
+
 composants/Cellule.obj: composants/Cellule.cpp.obj
 .PHONY : composants/Cellule.obj
 
@@ -298,6 +311,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\GameOfLife.dir\build.make CMakeFiles/GameOfLife.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+services/Console.obj: services/Console.cpp.obj
+.PHONY : services/Console.obj
+
+# target to build an object file
+services/Console.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/services/Console.cpp.obj
+.PHONY : services/Console.cpp.obj
+
+services/Console.i: services/Console.cpp.i
+.PHONY : services/Console.i
+
+# target to preprocess a source file
+services/Console.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/services/Console.cpp.i
+.PHONY : services/Console.cpp.i
+
+services/Console.s: services/Console.cpp.s
+.PHONY : services/Console.s
+
+# target to generate assembly for a file
+services/Console.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/services/Console.cpp.s
+.PHONY : services/Console.cpp.s
+
 services/Jeu.obj: services/Jeu.cpp.obj
 .PHONY : services/Jeu.obj
 
@@ -370,6 +407,30 @@ services/Verificateur.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/services/Verificateur.cpp.s
 .PHONY : services/Verificateur.cpp.s
 
+test_unitaire.obj: test_unitaire.cpp.obj
+.PHONY : test_unitaire.obj
+
+# target to build an object file
+test_unitaire.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/test_unitaire.cpp.obj
+.PHONY : test_unitaire.cpp.obj
+
+test_unitaire.i: test_unitaire.cpp.i
+.PHONY : test_unitaire.i
+
+# target to preprocess a source file
+test_unitaire.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/test_unitaire.cpp.i
+.PHONY : test_unitaire.cpp.i
+
+test_unitaire.s: test_unitaire.cpp.s
+.PHONY : test_unitaire.s
+
+# target to generate assembly for a file
+test_unitaire.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/test_unitaire.cpp.s
+.PHONY : test_unitaire.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -381,6 +442,7 @@ help:
 	@echo ... GameOfLife
 	@echo ... composants
 	@echo ... services
+	@echo ... test_unitaire
 	@echo ... composants/Cellule.obj
 	@echo ... composants/Cellule.i
 	@echo ... composants/Cellule.s
@@ -399,6 +461,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... services/Console.obj
+	@echo ... services/Console.i
+	@echo ... services/Console.s
 	@echo ... services/Jeu.obj
 	@echo ... services/Jeu.i
 	@echo ... services/Jeu.s
@@ -408,6 +473,9 @@ help:
 	@echo ... services/Verificateur.obj
 	@echo ... services/Verificateur.i
 	@echo ... services/Verificateur.s
+	@echo ... test_unitaire.obj
+	@echo ... test_unitaire.i
+	@echo ... test_unitaire.s
 .PHONY : help
 
 

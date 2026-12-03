@@ -33,3 +33,5 @@ target_link_libraries(services PUBLIC composants)
 add_executable(GameOfLife main.cpp)
 target_link_libraries(GameOfLife PRIVATE services
 SFML::Graphics SFML::Window SFML::System)
+add_executable(test_unitaire test_unitaire.cpp)
+target_link_libraries(test_unitaire PRIVATE services)

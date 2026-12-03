@@ -65,12 +65,14 @@ CMAKE_BINARY_DIR = C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\
 all: CMakeFiles/composants.dir/all
 all: CMakeFiles/services.dir/all
 all: CMakeFiles/GameOfLife.dir/all
+all: CMakeFiles/test_unitaire.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/composants.dir/codegen
 codegen: CMakeFiles/services.dir/codegen
 codegen: CMakeFiles/GameOfLife.dir/codegen
+codegen: CMakeFiles/test_unitaire.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -81,6 +83,7 @@ preinstall:
 clean: CMakeFiles/composants.dir/clean
 clean: CMakeFiles/services.dir/clean
 clean: CMakeFiles/GameOfLife.dir/clean
+clean: CMakeFiles/test_unitaire.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -122,12 +125,12 @@ CMakeFiles/composants.dir/clean:
 CMakeFiles/services.dir/all: CMakeFiles/composants.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=9,10,11,12 "Built target services"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=9,10,11,12,13 "Built target services"
 .PHONY : CMakeFiles/services.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/services.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 10
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 11
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/services.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 0
 .PHONY : CMakeFiles/services.dir/rule
@@ -139,7 +142,7 @@ services: CMakeFiles/services.dir/rule
 # codegen rule for target.
 CMakeFiles/services.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\services.dir\build.make CMakeFiles/services.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=9,10,11,12 "Finished codegen for target services"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=9,10,11,12,13 "Finished codegen for target services"
 .PHONY : CMakeFiles/services.dir/codegen
 
 # clean rule for target.
@@ -160,7 +163,7 @@ CMakeFiles/GameOfLife.dir/all: CMakeFiles/services.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/GameOfLife.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 12
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 13
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/GameOfLife.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 0
 .PHONY : CMakeFiles/GameOfLife.dir/rule
@@ -179,6 +182,39 @@ CMakeFiles/GameOfLife.dir/codegen:
 CMakeFiles/GameOfLife.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\GameOfLife.dir\build.make CMakeFiles/GameOfLife.dir/clean
 .PHONY : CMakeFiles/GameOfLife.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_unitaire.dir
+
+# All Build rule for target.
+CMakeFiles/test_unitaire.dir/all: CMakeFiles/composants.dir/all
+CMakeFiles/test_unitaire.dir/all: CMakeFiles/services.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=14,15 "Built target test_unitaire"
+.PHONY : CMakeFiles/test_unitaire.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_unitaire.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 13
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/test_unitaire.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles 0
+.PHONY : CMakeFiles/test_unitaire.dir/rule
+
+# Convenience name for target.
+test_unitaire: CMakeFiles/test_unitaire.dir/rule
+.PHONY : test_unitaire
+
+# codegen rule for target.
+CMakeFiles/test_unitaire.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\ADMIN\Documents\GitHub\jeu-de-la-vie-poo\GameOfLife\build\CMakeFiles --progress-num=14,15 "Finished codegen for target test_unitaire"
+.PHONY : CMakeFiles/test_unitaire.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_unitaire.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_unitaire.dir\build.make CMakeFiles/test_unitaire.dir/clean
+.PHONY : CMakeFiles/test_unitaire.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

@@ -11,14 +11,14 @@ bool Jeu::etape() {
 
     // 1. Calculer tous les nouveaux états SANS modifier la grille
     //    (sinon une cellule déjà mise à jour fausserait le calcul de ses voisines)
-    std::vector<const Etat*> suivants;
-    suivants.reserve(lignes * colonnes);
+    std::vector<const Etat*> suivants; //vector de type Etet* avec nom suivent 
+    suivants.reserve(lignes * colonnes);//reservre la tille 
 
     for (int i = 0; i < lignes; i++) {
         for (int j = 0; j < colonnes; j++) {
-            int nbVoisines = grille.compterVoisinesVivantes(i, j);
-            const Etat* actuel = grille.getCellule(i, j).getEtat();
-            suivants.push_back(regle->prochainEtat(*actuel, nbVoisines));
+            int nbVoisines = grille.compterVoisinesVivantes(i, j); //appel de nbvoisin pour s'avoir le nb
+            const Etat* actuel = grille.getCellule(i, j).getEtat(); // afictation de etet de la cellul a ectuer*
+            suivants.push_back(regle->prochainEtat(*actuel, nbVoisines)); //apliquer la regle et stoker dans le vector suivant
         }
     }
 

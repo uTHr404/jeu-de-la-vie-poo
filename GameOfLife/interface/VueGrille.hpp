@@ -1,6 +1,9 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <cstdint>
+#include <optional>
+#include <string>
 #include "Grille.h"
 
 // Dessine la grille. Ne modifie jamais le modèle.
@@ -17,4 +20,10 @@ public:
 
 private:
     sf::FloatRect zone;
+    std::optional<sf::Texture> imageVivante;   // coeur
+    std::optional<sf::Texture> imageMorte;     // tombe
+
+    static std::optional<sf::Texture> charger(const std::string& chemin);
+    void dessinerImage(sf::RenderWindow& fenetre, const sf::Texture& texture,
+                       float x, float y, float taille) const;
 };

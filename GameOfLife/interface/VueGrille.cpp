@@ -2,7 +2,29 @@
 
 #include <algorithm>
 
-VueGrille::VueGrille(sf::FloatRect z) : zone(z) {}
+VueGrille::VueGrille(sf::FloatRect z)
+    : zone(z),
+      imageVivante(charger("images/coeur.png")),
+      imageMorte(charger("images/tombe.png")) {}
+
+// Retourne une texture vide si l'image est introuvable : on garde alors les couleurs
+std::optional<sf::Texture> VueGrille::charger(const std::string& chemin) {
+    sf::Texture texture;
+    if (!texture.loadFromFile(chemin)) return std::nullopt;
+    texture.setSmooth(true);
+    return texture;
+}
+
+void VueGrille::dessinerImage(sf::RenderWindow& fenetre, const sf::Texture& texture,
+                              float x, float y, float taille) const {
+    sf::Sprite sprite(texture);
+    const sf::Vector2u t = texture.getSize();
+    const float marge = taille * 0.05f;
+    const float cote = taille - 1.f - 2.f * marge;
+    sprite.setScale({cote / t.x, cote / t.y});
+    sprite.setPosition({x + marge, y + marge});
+    fenetre.draw(sprite);
+}
 
 void VueGrille::dessiner(sf::RenderWindow& fenetre, const Grille& grille) const {
     const int lignes = grille.getLignes();
@@ -17,18 +39,15 @@ void VueGrille::dessiner(sf::RenderWindow& fenetre, const Grille& grille) const 
 
     const sf::Color vivante(80, 220, 120);
     const sf::Color morte(28, 32, 48);
-    const sf::Color bague(255, 190, 60);
 
-    // Fond de la cellule
+    // Fond de secours si une image manque
     sf::RectangleShape fond({taille - 1.f, taille - 1.f});
 
-    // Bague : rectangle vide avec un contour épais
-    const float epaisseur = std::max(2.f, taille * 0.12f);
-    sf::RectangleShape anneau({taille - 1.f - 2.f * epaisseur,
-                               taille - 1.f - 2.f * epaisseur});
-    anneau.setFillColor(sf::Color::Transparent);
-    anneau.setOutlineColor(bague);
-    anneau.setOutlineThickness(epaisseur);
+    // Glace : un voile bleu transparent par-dessus les obstacles
+    sf::RectangleShape glace({taille - 1.f, taille - 1.f});
+    glace.setFillColor(sf::Color(100, 180, 255, 120));
+    glace.setOutlineColor(sf::Color(200, 235, 255, 200));
+    glace.setOutlineThickness(-1.f);
 
     for (int i = 0; i < lignes; i++) {
         for (int j = 0; j < colonnes; j++) {
@@ -36,15 +55,23 @@ void VueGrille::dessiner(sf::RenderWindow& fenetre, const Grille& grille) const 
             const float x = x0 + j * taille;
             const float y = y0 + i * taille;
 
-            // 1. Le fond selon vivant ou mort
-            fond.setPosition({x, y});
-            fond.setFillColor(cellule.estVivante() ? vivante : morte);
-            fenetre.draw(fond);
+            // 1. L'image remplace la cellule ; couleur seulement si l'image manque
+            const sf::Texture* image = cellule.estVivante()
+                ? (imageVivante ? &*imageVivante : nullptr)
+                : (imageMorte ? &*imageMorte : nullptr);
 
-            // 2. La bague, uniquement pour un obstacle
+            if (image) {
+                dessinerImage(fenetre, *image, x, y, taille);
+            } else {
+                fond.setPosition({x, y});
+                fond.setFillColor(cellule.estVivante() ? vivante : morte);
+                fenetre.draw(fond);
+            }
+
+            // 2. Obstacle : la cellule est « congelée »
             if (cellule.getEtat()->estObstacle()) {
-                anneau.setPosition({x + epaisseur, y + epaisseur});
-                fenetre.draw(anneau);
+                glace.setPosition({x, y});
+                fenetre.draw(glace);
             }
         }
     }

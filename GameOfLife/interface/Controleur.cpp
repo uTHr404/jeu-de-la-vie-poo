@@ -1,6 +1,7 @@
 #include "Controleur.hpp"
 
 #include <algorithm>
+#include <string>
 
 #include "OutilTuer.hpp"
 #include "OutilVivifier.hpp"
@@ -85,6 +86,17 @@ void Controleur::dessinerSignature(sf::RenderWindow& fenetre) {
     fenetre.draw(signature);
 }
 
+// Affiche la vitesse (délai entre deux itérations) et la génération courante
+void Controleur::dessinerInfos(sf::RenderWindow& fenetre) {
+    if (!police) return;
+    const std::string texte = "Vitesse : " + std::to_string(delaiMs) + " ms"
+                            + "   |   Generation : " + std::to_string(jeu.getGeneration());
+    sf::Text infos(*police, texte, 16);
+    infos.setFillColor(sf::Color(200, 210, 230));
+    infos.setPosition({20.f, 142.f});
+    fenetre.draw(infos);
+}
+
 // Sélectionne l'outil numéro "numero" (0 à 4), ou le désélectionne
 // si on clique deux fois sur le même.
 void Controleur::choisirOutil(int numero) {
@@ -119,7 +131,7 @@ void Controleur::traiterEvenements(sf::RenderWindow& fenetre) {
         if (const auto* clic = evenement->getIf<sf::Event::MouseButtonPressed>()) {
             if (clic->button != sf::Mouse::Button::Left) continue;
 
-            // Convertit le clic écran en coordonnées 1000 x 700 (marche en plein écran)
+            // Convertit le clic écran en coordonnées 1000 x 700
             const sf::Vector2i pos(fenetre.mapPixelToCoords(clic->position));
 
             const int lecture = barreLecture.boutonSous(pos);
@@ -141,8 +153,9 @@ void Controleur::traiterEvenements(sf::RenderWindow& fenetre) {
 }
 
 void Controleur::lancer() {
-sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life",
-                         sf::Style::Titlebar | sf::Style::Close);    fenetre.setFramerateLimit(60);
+    sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life",
+                             sf::Style::Titlebar | sf::Style::Close);
+    fenetre.setFramerateLimit(60);
     chargerPolice();
 
     sf::Clock horloge;
@@ -165,7 +178,6 @@ sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life",
         barreLecture.definirIcone(boutonPause, pause ? Icone::Lecture : Icone::Pause);
 
         // Texte et surbrillance des outils, mis à jour à chaque image
-        // (la bombe affiche son stock restant grâce au polymorphisme)
         for (size_t i = 0; i < outils.size(); i++) {
             const int indice = static_cast<int>(i);
             barreOutils.definirTexte(indice, outils[i]->libelle());
@@ -174,6 +186,7 @@ sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life",
 
         barreOutils.dessiner(fenetre, police ? &*police : nullptr);
         barreLecture.dessiner(fenetre, police ? &*police : nullptr);
+        dessinerInfos(fenetre);
         vue.dessiner(fenetre, jeu.getGrille());
 
         fenetre.display();

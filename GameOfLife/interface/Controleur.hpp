@@ -16,6 +16,7 @@ public:
     void lancer();
 
 private:
+    void dessinerInfos(sf::RenderWindow& fenetre);
     void traiterEvenements(sf::RenderWindow& fenetre);
     void chargerPolice();
     void dessinerTitre(sf::RenderWindow& fenetre);

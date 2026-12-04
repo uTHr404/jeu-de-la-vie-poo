@@ -27,6 +27,13 @@ void VueGrille::dessinerImage(sf::RenderWindow& fenetre, const sf::Texture& text
 }
 
 void VueGrille::dessiner(sf::RenderWindow& fenetre, const Grille& grille) const {
+        // Cadre de la zone de jeu
+    sf::RectangleShape cadre(zone.size);
+    cadre.setPosition(zone.position);
+    cadre.setFillColor(sf::Color(20, 24, 38));
+    cadre.setOutlineThickness(3.f);
+    cadre.setOutlineColor(sf::Color(80, 220, 120));
+    fenetre.draw(cadre);
     const int lignes = grille.getLignes();
     const int colonnes = grille.getColonnes();
 

@@ -324,6 +324,7 @@ CMakeFiles/GameOfLife.dir/main.cpp.obj: C:/Users/ADMIN/Documents/GitHub/jeu-de-l
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Morte.hpp \
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Topologie.h \
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/TopologieBornee.h \
+  C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/TopologieTorique.h \
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Vivante.hpp \
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/interface/BarreOutils.hpp \
   C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/interface/Controleur.hpp \
@@ -987,6 +988,8 @@ C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Cellule.
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Etat.hpp:
 
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Grille.h:
+
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/TopologieTorique.h:
 
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/composants/Vivante.hpp:
 

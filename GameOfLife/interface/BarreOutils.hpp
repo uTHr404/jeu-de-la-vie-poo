@@ -1,34 +1,33 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
-#include <optional>
 #include <string>
 #include <vector>
+
+// Icône dessinée à la place du texte (style lecteur vidéo)
+enum class Icone { Aucune, Lecture, Pause, Suivant };
 
 // Une rangée de boutons. Elle dessine et détecte les clics,
 // mais ne connaît rien du jeu : elle renvoie juste l'indice du bouton cliqué.
 class BarreOutils {
 public:
     BarreOutils(sf::Vector2f position, sf::Vector2f tailleBouton, float espace);
-
-    // Retourne l'indice du bouton créé
-    int ajouter(const std::string& texte);
-
-    // Un bouton "actif" est affiché en surbrillance
+        void definirTexte(int indice, const std::string& texte);
+    int ajouter(const std::string& texte, Icone icone = Icone::Aucune);
     void definirActif(int indice, bool actif);
-    void definirTexte(int indice, const std::string& texte);
-
-    // Retourne l'indice du bouton sous la souris, ou -1
+    void definirIcone(int indice, Icone icone);
     int boutonSous(sf::Vector2i pixel) const;
-
     void dessiner(sf::RenderWindow& fenetre, const sf::Font* police) const;
 
 private:
     struct Bouton {
         std::string texte;
+        Icone icone = Icone::Aucune;
         bool actif = false;
         sf::FloatRect zone;
     };
+
+    void dessinerIcone(sf::RenderWindow& fenetre, const Bouton& b) const;
 
     sf::Vector2f origine;
     sf::Vector2f taille;

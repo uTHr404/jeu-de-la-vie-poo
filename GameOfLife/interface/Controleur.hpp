@@ -21,10 +21,13 @@ private:
     void dessinerTitre(sf::RenderWindow& fenetre);
     void actionBouton(int indice);
     void choisirOutil(int numero);
+    void dessinerSignature(sf::RenderWindow& fenetre);
+std::optional<sf::Font> policeSignature;
 
     Jeu& jeu;
     VueGrille vue;
-    BarreOutils barre;
+       BarreOutils barreOutils;   // Tuer, Vivifier, Obstacle, Liberer, Bombe
+    BarreOutils barreLecture;  // lecture/pause et iteration
 
     int delaiMs = 300;
     bool pause = false;

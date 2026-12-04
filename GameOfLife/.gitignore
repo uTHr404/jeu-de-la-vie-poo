@@ -14,3 +14,7 @@ build/
 
 # IDE settings
 .vscode/
+
+*_out/
+build/
+build-linux/

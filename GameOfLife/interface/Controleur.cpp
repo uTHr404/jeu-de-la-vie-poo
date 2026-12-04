@@ -8,28 +8,34 @@
 #include "OutilLiberer.hpp"
 #include "OutilBombe.hpp"
 
+namespace {
+constexpr float LARGEUR = 1000.f;
 
+// Position x pour centrer une rangée de n boutons
+float xCentre(int n, float largeurBouton, float espace) {
+    const float total = n * largeurBouton + (n - 1) * espace;
+    return (LARGEUR - total) / 2.f;
+}
+} // namespace
 
 Controleur::Controleur(Jeu& j)
     : jeu(j),
-      vue(sf::FloatRect({20.f, 100.f}, {960.f, 580.f})),
-      barre({20.f, 90.f}, {110.f, 36.f}, 10.f) {
-    // Ligne du haut : les commandes de simulation
-    // (la barre est unique, on place tout sur la même rangée)
-    boutonPause = barre.ajouter("Pause");
-    boutonIteration = barre.ajouter("Iteration");
-
-    // Les quatre outils, dans la même barre
+      vue(sf::FloatRect({20.f, 185.f}, {960.f, 500.f})),
+      barreOutils({xCentre(5, 120.f, 10.f), 85.f}, {120.f, 36.f}, 10.f),
+      barreLecture({xCentre(2, 56.f, 12.f), 132.f}, {56.f, 40.f}, 12.f) {
     outils.push_back(std::make_unique<OutilTuer>());
     outils.push_back(std::make_unique<OutilVivifier>());
     outils.push_back(std::make_unique<OutilObstacle>());
     outils.push_back(std::make_unique<OutilLiberer>());
     outils.push_back(std::make_unique<OutilBombe>(3));
 
+    // Les outils occupent les indices 0 à 4 de leur barre
     for (const auto& outil : outils) {
-        const int indice = barre.ajouter(outil->nom());
-        if (premierBoutonOutil < 0) premierBoutonOutil = indice;
+        barreOutils.ajouter(outil->libelle());
     }
+
+    boutonPause = barreLecture.ajouter("", Icone::Pause);
+    boutonIteration = barreLecture.ajouter("", Icone::Suivant);
 }
 
 void Controleur::chargerPolice() {
@@ -37,7 +43,8 @@ void Controleur::chargerPolice() {
         "C:/Windows/Fonts/seguibl.ttf",
         "C:/Windows/Fonts/ariblk.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
-        "C:/Windows/Fonts/arial.ttf"
+        "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     };
     for (const char* chemin : candidats) {
         sf::Font f;
@@ -51,27 +58,37 @@ void Controleur::chargerPolice() {
 void Controleur::dessinerTitre(sf::RenderWindow& fenetre) {
     if (!police) return;
 
-    const std::string contenu = "Game of Life";
+    sf::Text titre(*police, "Game of Life", 54);
+    const sf::FloatRect l = titre.getLocalBounds();
+    const float x = (LARGEUR - l.size.x) / 2.f - l.position.x;
 
-    sf::Text ombre(*police, contenu, 54);
-    ombre.setFillColor(sf::Color(0, 90, 60));
-    ombre.setPosition({24.f, 14.f});
-    fenetre.draw(ombre);
+    titre.setFillColor(sf::Color(0, 90, 60));      // ombre
+    titre.setPosition({x + 4.f, 14.f});
+    fenetre.draw(titre);
 
-    sf::Text titre(*police, contenu, 54);
-    titre.setFillColor(sf::Color(80, 220, 120));
-    titre.setPosition({20.f, 10.f});
+    titre.setFillColor(sf::Color(80, 220, 120));   // titre
+    titre.setPosition({x, 10.f});
     fenetre.draw(titre);
 }
 
-// Sélectionne l'outil numéro "numero" (0 à 3), ou le désélectionne
+void Controleur::dessinerSignature(sf::RenderWindow& fenetre) {
+    if (!policeSignature) {
+        sf::Font f;
+        if (f.openFromFile("C:/Windows/Fonts/segoesc.ttf")) policeSignature = std::move(f);
+        else if (police) policeSignature = *police;
+        else return;
+    }
+    sf::Text signature(*policeSignature, "THr&HCn", 22);
+    signature.setFillColor(sf::Color(80, 220, 120, 200));
+    const sf::FloatRect l = signature.getLocalBounds();
+    signature.setPosition({LARGEUR - l.size.x - l.position.x - 20.f, 20.f});
+    fenetre.draw(signature);
+}
+
+// Sélectionne l'outil numéro "numero" (0 à 4), ou le désélectionne
 // si on clique deux fois sur le même.
 void Controleur::choisirOutil(int numero) {
-    if (outilActif == numero) {
-        outilActif = -1;
-    } else {
-        outilActif = numero;
-    }
+    outilActif = (outilActif == numero) ? -1 : numero;
 }
 
 void Controleur::actionBouton(int indice) {
@@ -80,8 +97,6 @@ void Controleur::actionBouton(int indice) {
     } else if (indice == boutonIteration) {
         pause = true;      // on passe en pause, puis on avance d'un pas
         jeu.etape();
-    } else if (indice >= premierBoutonOutil) {
-        choisirOutil(indice - premierBoutonOutil);
     }
 }
 
@@ -93,36 +108,32 @@ void Controleur::traiterEvenements(sf::RenderWindow& fenetre) {
 
         if (const auto* touche = evenement->getIf<sf::Event::KeyPressed>()) {
             switch (touche->code) {
-                case sf::Keyboard::Key::Space:
-                    pause = !pause;
-                    break;
-                case sf::Keyboard::Key::Up:      // plus rapide
-                    delaiMs = std::max(20, delaiMs - 40);
-                    break;
-                case sf::Keyboard::Key::Down:    // plus lent
-                    delaiMs = std::min(2000, delaiMs + 40);
-                    break;
-                case sf::Keyboard::Key::Escape:
-                    fenetre.close();
-                    break;
-                default:
-                    break;
+                case sf::Keyboard::Key::Space:  pause = !pause; break;
+                case sf::Keyboard::Key::Up:     delaiMs = std::max(20, delaiMs - 40); break;
+                case sf::Keyboard::Key::Down:   delaiMs = std::min(2000, delaiMs + 40); break;
+                case sf::Keyboard::Key::Escape: fenetre.close(); break;
+                default: break;
             }
         }
 
         if (const auto* clic = evenement->getIf<sf::Event::MouseButtonPressed>()) {
-            if (clic->button == sf::Mouse::Button::Left) {
-                const int bouton = barre.boutonSous(clic->position);
-                if (bouton >= 0) {
-                    actionBouton(bouton);
-                } else if (outilActif >= 0) {
-                    // Clic hors des boutons : on applique l'outil sur la grille
-                    int ligne = 0;
-                    int colonne = 0;
-                    if (vue.pixelVersCellule(clic->position, jeu.getGrille(),
-                                             ligne, colonne)) {
-                        outils[outilActif]->appliquer(jeu.getGrille(), ligne, colonne);
-                    }
+            if (clic->button != sf::Mouse::Button::Left) continue;
+
+            // Convertit le clic écran en coordonnées 1000 x 700 (marche en plein écran)
+            const sf::Vector2i pos(fenetre.mapPixelToCoords(clic->position));
+
+            const int lecture = barreLecture.boutonSous(pos);
+            const int outil = barreOutils.boutonSous(pos);
+
+            if (lecture >= 0) {
+                actionBouton(lecture);
+            } else if (outil >= 0) {
+                choisirOutil(outil);
+            } else if (outilActif >= 0) {
+                int ligne = 0;
+                int colonne = 0;
+                if (vue.pixelVersCellule(pos, jeu.getGrille(), ligne, colonne)) {
+                    outils[outilActif]->appliquer(jeu.getGrille(), ligne, colonne);
                 }
             }
         }
@@ -130,8 +141,8 @@ void Controleur::traiterEvenements(sf::RenderWindow& fenetre) {
 }
 
 void Controleur::lancer() {
-    sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life");
-    fenetre.setFramerateLimit(60);
+sf::RenderWindow fenetre(sf::VideoMode({1000u, 700u}), "Game of Life",
+                         sf::Style::Titlebar | sf::Style::Close);    fenetre.setFramerateLimit(60);
     chargerPolice();
 
     sf::Clock horloge;
@@ -148,16 +159,22 @@ void Controleur::lancer() {
 
         fenetre.clear(sf::Color(15, 18, 30));
         dessinerTitre(fenetre);
-        vue.dessiner(fenetre, jeu.getGrille());
+        dessinerSignature(fenetre);
 
-        // Mise à jour de l'état visuel des boutons
-        barre.definirTexte(boutonPause, pause ? "Reprendre" : "Pause");
-        barre.definirActif(boutonPause, pause);
+        // Icône lecture quand on est en pause, icône pause quand ça tourne
+        barreLecture.definirIcone(boutonPause, pause ? Icone::Lecture : Icone::Pause);
+
+        // Texte et surbrillance des outils, mis à jour à chaque image
+        // (la bombe affiche son stock restant grâce au polymorphisme)
         for (size_t i = 0; i < outils.size(); i++) {
-            barre.definirActif(premierBoutonOutil + static_cast<int>(i),
-                               static_cast<int>(i) == outilActif);
+            const int indice = static_cast<int>(i);
+            barreOutils.definirTexte(indice, outils[i]->libelle());
+            barreOutils.definirActif(indice, indice == outilActif);
         }
-        barre.dessiner(fenetre, police ? &*police : nullptr);
+
+        barreOutils.dessiner(fenetre, police ? &*police : nullptr);
+        barreLecture.dessiner(fenetre, police ? &*police : nullptr);
+        vue.dessiner(fenetre, jeu.getGrille());
 
         fenetre.display();
     }

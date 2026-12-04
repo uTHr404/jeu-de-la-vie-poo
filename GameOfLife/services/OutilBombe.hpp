@@ -1,5 +1,5 @@
 #pragma once
-
+#include<string>
 #include "Outil.hpp"
 #include "Morte.hpp"
 
@@ -30,7 +30,9 @@ public:
     const char* nom() const override { return "Bombe"; }
 
     int restantes() const { return stock; }
-
+    std::string libelle() const override {
+        return "Bombe (" + std::to_string(stock) + ")";
+    }
 private:
     int stock;
 };

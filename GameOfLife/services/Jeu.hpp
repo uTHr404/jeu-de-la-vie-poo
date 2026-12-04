@@ -13,4 +13,5 @@ class Jeu{
     int executer(int n);
     const Grille& getGrille()const;
     int getGeneration()const;
+    Grille& getGrille();
 };

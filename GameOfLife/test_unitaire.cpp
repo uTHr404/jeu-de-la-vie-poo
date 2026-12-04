@@ -44,6 +44,8 @@ int main() {
            "data_test/clignotant_0.txt", "data_test/clignotant_1.txt", 1);
     tester("Bloc stable apres 5 iterations",
            "data_test/bloc_0.txt", "data_test/bloc_0.txt", 5);
+    tester("Obstacles X et Y apres 1 iteration",
+           "data_test/obstacles_complet_0.txt", "data_test/obstacles_complet_1.txt", 1);
 
     std::cout << (echecs == 0 ? "Tous les tests passent."
                               : "Des tests ont echoue.") << std::endl;

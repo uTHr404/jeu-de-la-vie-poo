@@ -48,6 +48,6 @@ int Jeu::executer(int n) {
     }
     return effectuees;
 }
-
+Grille& Jeu::getGrille() { return grille; }
 const Grille& Jeu::getGrille() const { return grille; }
 int Jeu::getGeneration() const { return generation; }

@@ -95,11 +95,12 @@ GameOfLife_EXTERNAL_OBJECTS =
 
 GameOfLife.exe: CMakeFiles/GameOfLife.dir/main.cpp.obj
 GameOfLife.exe: CMakeFiles/GameOfLife.dir/build.make
+GameOfLife.exe: libinterface.a
 GameOfLife.exe: libservices.a
+GameOfLife.exe: libcomposants.a
 GameOfLife.exe: C:/Users/ADMIN/Desktop/SFML-3.1.0/lib/libsfml-graphics-d.a
 GameOfLife.exe: C:/Users/ADMIN/Desktop/SFML-3.1.0/lib/libsfml-window-d.a
 GameOfLife.exe: C:/Users/ADMIN/Desktop/SFML-3.1.0/lib/libsfml-system-d.a
-GameOfLife.exe: libcomposants.a
 GameOfLife.exe: CMakeFiles/GameOfLife.dir/linkLibs.rsp
 GameOfLife.exe: CMakeFiles/GameOfLife.dir/objects1.rsp
 GameOfLife.exe: CMakeFiles/GameOfLife.dir/link.txt

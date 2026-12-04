@@ -1,5 +1,6 @@
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/composants.dir
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/services.dir
+C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/interface.dir
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/GameOfLife.dir
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/test_unitaire.dir
 C:/Users/ADMIN/Documents/GitHub/jeu-de-la-vie-poo/GameOfLife/build/CMakeFiles/edit_cache.dir

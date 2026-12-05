@@ -17,6 +17,8 @@ int BarreOutils::ajouter(const std::string& texte, Icone icone) {
 
 void BarreOutils::definirActif(int indice, bool actif) { boutons[indice].actif = actif; }
 void BarreOutils::definirIcone(int indice, Icone icone) { boutons[indice].icone = icone; }
+void BarreOutils::definirTexte(int indice, const std::string& texte) { boutons[indice].texte = texte; }
+void BarreOutils::definirImage(int indice, const sf::Texture* image) { boutons[indice].image = image; }
 
 int BarreOutils::boutonSous(sf::Vector2i pixel) const {
     const sf::Vector2f p(static_cast<float>(pixel.x), static_cast<float>(pixel.y));
@@ -55,6 +57,17 @@ void BarreOutils::dessinerIcone(sf::RenderWindow& fenetre, const Bouton& b) cons
     }
 }
 
+// Texte centré horizontalement dans le bouton, autour de la hauteur centreY
+void BarreOutils::dessinerTexte(sf::RenderWindow& fenetre, const Bouton& b, const sf::Font& police,
+                                unsigned tailleTexte, float centreY) const {
+    sf::Text t(police, b.texte, tailleTexte);
+    t.setFillColor(b.actif ? sf::Color(15, 18, 30) : sf::Color::White);
+    const sf::FloatRect l = t.getLocalBounds();
+    t.setPosition({b.zone.position.x + (b.zone.size.x - l.size.x) / 2.f - l.position.x,
+                   centreY - l.size.y / 2.f - l.position.y});
+    fenetre.draw(t);
+}
+
 void BarreOutils::dessiner(sf::RenderWindow& fenetre, const sf::Font* police) const {
     for (const Bouton& b : boutons) {
         sf::RectangleShape fond(b.zone.size);
@@ -64,17 +77,26 @@ void BarreOutils::dessiner(sf::RenderWindow& fenetre, const sf::Font* police) co
         fond.setOutlineColor(sf::Color(80, 220, 120));
         fenetre.draw(fond);
 
-        if (b.icone != Icone::Aucune) {
+        if (b.image) {
+            // Image en haut du bouton, nom de l'outil en dessous
+            const float bandeTexte = 20.f;
+            const float cote = std::min(b.zone.size.x, b.zone.size.y - bandeTexte) * 0.78f;
+            const sf::Vector2u t = b.image->getSize();
+            sf::Sprite sprite(*b.image);
+            sprite.setScale({cote / t.x, cote / t.y});
+            sprite.setPosition({b.zone.position.x + (b.zone.size.x - cote) / 2.f,
+                                b.zone.position.y + (b.zone.size.y - bandeTexte - cote) / 2.f + 2.f});
+            // Image blanche sur fond sombre, assombrie quand l'outil est sélectionné
+            sprite.setColor(b.actif ? sf::Color(15, 18, 30) : sf::Color::White);
+            fenetre.draw(sprite);
+            if (police) {
+                dessinerTexte(fenetre, b, *police, 13,
+                              b.zone.position.y + b.zone.size.y - bandeTexte / 2.f - 3.f);
+            }
+        } else if (b.icone != Icone::Aucune) {
             dessinerIcone(fenetre, b);
         } else if (police) {
-            sf::Text t(*police, b.texte, 16);
-            t.setFillColor(b.actif ? sf::Color(15, 18, 30) : sf::Color::White);
-            const sf::FloatRect l = t.getLocalBounds();
-            t.setPosition({
-                b.zone.position.x + (b.zone.size.x - l.size.x) / 2.f - l.position.x,
-                b.zone.position.y + (b.zone.size.y - l.size.y) / 2.f - l.position.y});
-            fenetre.draw(t);
+            dessinerTexte(fenetre, b, *police, 16, b.zone.position.y + b.zone.size.y / 2.f);
         }
     }
 }
-void BarreOutils::definirTexte(int indice, const std::string& texte) { boutons[indice].texte = texte; }

@@ -19,11 +19,13 @@ float xCentre(int n, float largeurBouton, float espace) {
 }
 } // namespace
 
+// Disposition (fenêtre 1000 x 700) :
+//   titre 10-75 | outils 80-154 | lecture + infos 162-198 | grille 208-688
 Controleur::Controleur(Jeu& j)
     : jeu(j),
-      vue(sf::FloatRect({20.f, 185.f}, {960.f, 500.f})),
-      barreOutils({xCentre(5, 120.f, 10.f), 85.f}, {120.f, 36.f}, 10.f),
-      barreLecture({xCentre(2, 56.f, 12.f), 132.f}, {56.f, 40.f}, 12.f) {
+      vue(sf::FloatRect({20.f, 208.f}, {960.f, 480.f})),
+      barreOutils({xCentre(5, 120.f, 10.f), 80.f}, {120.f, 74.f}, 10.f),
+      barreLecture({xCentre(2, 56.f, 12.f), 162.f}, {56.f, 36.f}, 12.f) {
     outils.push_back(std::make_unique<OutilTuer>());
     outils.push_back(std::make_unique<OutilVivifier>());
     outils.push_back(std::make_unique<OutilObstacle>());
@@ -34,9 +36,28 @@ Controleur::Controleur(Jeu& j)
     for (const auto& outil : outils) {
         barreOutils.ajouter(outil->libelle());
     }
+    chargerIcones();
 
     boutonPause = barreLecture.ajouter("", Icone::Pause);
     boutonIteration = barreLecture.ajouter("", Icone::Suivant);
+}
+
+// Une image par outil, dans le même ordre que le vecteur outils.
+// Si une image manque, le bouton garde simplement son texte.
+void Controleur::chargerIcones() {
+    const char* fichiers[] = {
+        "images/outil_tuer.png",
+        "images/outil_vivifier.png",
+        "images/outil_obstacle.png",
+        "images/outil_liberer.png",
+        "images/outil_bombe.png"
+    };
+    for (size_t i = 0; i < iconesOutils.size(); i++) {
+        if (iconesOutils[i].loadFromFile(fichiers[i])) {
+            iconesOutils[i].setSmooth(true);
+            barreOutils.definirImage(static_cast<int>(i), &iconesOutils[i]);
+        }
+    }
 }
 
 void Controleur::chargerPolice() {
@@ -93,7 +114,7 @@ void Controleur::dessinerInfos(sf::RenderWindow& fenetre) {
                             + "   |   Generation : " + std::to_string(jeu.getGeneration());
     sf::Text infos(*police, texte, 16);
     infos.setFillColor(sf::Color(200, 210, 230));
-    infos.setPosition({20.f, 142.f});
+    infos.setPosition({20.f, 170.f});
     fenetre.draw(infos);
 }
 

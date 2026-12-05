@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <memory>
+#include <array>
 #include <optional>
 #include <vector>
 #include "Jeu.hpp"
@@ -16,6 +17,7 @@ public:
     void lancer();
 
 private:
+
     void dessinerInfos(sf::RenderWindow& fenetre);
     void traiterEvenements(sf::RenderWindow& fenetre);
     void chargerPolice();
@@ -23,6 +25,8 @@ private:
     void actionBouton(int indice);
     void choisirOutil(int numero);
     void dessinerSignature(sf::RenderWindow& fenetre);
+        std::array<sf::Texture, 5> iconesOutils;   // une image par outil
+    void chargerIcones();
 std::optional<sf::Font> policeSignature;
 
     Jeu& jeu;

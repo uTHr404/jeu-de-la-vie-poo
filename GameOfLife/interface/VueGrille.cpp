@@ -88,8 +88,7 @@ bool VueGrille::pixelVersCellule(sf::Vector2i pixel, const Grille& grille,
                                  int& ligne, int& colonne) const {
     const int lignes = grille.getLignes();
     const int colonnes = grille.getColonnes();
-    const float taille = std::min(zone.size.x / colonnes, zone.size.y / lignes);
-    const float x0 = zone.position.x + (zone.size.x - taille * colonnes) / 2.f;
+    const float taille = std::min((zone.size.x - 20.f) / colonnes, (zone.size.y - 20.f) / lignes);    const float x0 = zone.position.x + (zone.size.x - taille * colonnes) / 2.f;
     const float y0 = zone.position.y + (zone.size.y - taille * lignes) / 2.f;
 
     const float fx = (pixel.x - x0) / taille;
